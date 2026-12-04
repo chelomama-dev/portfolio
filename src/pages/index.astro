@@ -17,18 +17,14 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
 const projectRepos = new Set((await getCollection('projects')).map((p) => p.data.repo));
 // Solo repos sin caso de estudio: aparecen solos cuando publiques algo nuevo
 const repos = (await getRepos()).filter((r) => !projectRepos.has(r.url)).slice(0, 6);
-const nameWords = SITE.shortName.split(' ');
 ---
 <Base>
   <!-- HERO -->
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__copy">
-        <h1 class="display hero__name">
-          <span class="sr-only">{SITE.name}, </span>
-          <span aria-hidden="true">“{nameWords.map((w, i) => (i ? <><br />{w}</> : w))}”</span>
-        </h1>
         <p class="hero__role">{SITE.role}</p>
+        <h1 class="display hero__title">{SITE.heroTitle}</h1>
         <p class="hero__tagline">{SITE.tagline}</p>
         <div class="hero__cta">
           <a href="#contacto" class="btn btn--primary">Contactar <Icon name="arrow" /></a>
@@ -167,8 +163,8 @@ const nameWords = SITE.shortName.split(' ');
       <h2 class="display contact__title">“¿Hablamos?”</h2>
       <div class="contact__grid">
         <p class="contact__text">
-          Busco un puesto de backend .NET con Azure, DevOps o infraestructura como código. Si tienes una oferta, un proyecto o
-          simplemente quieres comentar algo, escríbeme.
+          Busco un puesto de backend .NET trabajando con Azure e infraestructura como código. Si tienes una vacante o quieres hablar
+          de algún proyecto, escríbeme.
         </p>
         <div class="contact__actions">
           <a href={`mailto:${SITE.email}`} class="contact__mail">{SITE.email}</a>
@@ -190,18 +186,22 @@ const nameWords = SITE.shortName.split(' ');
   /* Hero */
   .hero { border-bottom: 0; }
   .hero__inner {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
-    gap: 48px 64px; align-items: start;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(290px, 360px);
+    gap: 40px 48px; align-items: start;
     padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px);
   }
-  .hero__name { font-size: clamp(3.75rem, 10.5vw, 9.5rem); line-height: .94; letter-spacing: -0.015em; }
   .hero__role {
-    display: inline-block; margin-top: 28px; padding: 8px 14px;
+    display: inline-block; padding: 6px 12px;
     background: var(--ink); color: var(--cotton);
-    font-stretch: 75%; font-weight: 800; font-size: clamp(1.125rem, 2vw, 1.5rem); text-transform: uppercase; letter-spacing: .03em;
+    font-stretch: 78%; font-weight: 750; font-size: .875rem; text-transform: uppercase; letter-spacing: .06em;
   }
-  .hero__tagline { margin-top: 24px; max-width: 54ch; font-size: clamp(1.125rem, 1.6vw, 1.3125rem); line-height: 1.55; color: var(--ink-2); }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero__title {
+    margin-top: 20px; max-width: none;
+    font-stretch: 92%;
+    font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.08; letter-spacing: -0.015em;
+  }
+  .hero__tagline { margin-top: 20px; max-width: 52ch; font-size: clamp(1.0625rem, 1.45vw, 1.25rem); line-height: 1.55; color: var(--ink-2); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
   .spec { margin-top: 12px; padding: 0 0 8px; }
   .spec__title {
@@ -270,8 +270,8 @@ const nameWords = SITE.shortName.split(' ');
 
   @media (max-width: 960px) {
     .hero__inner { grid-template-columns: minmax(0, 1fr); }
-    .spec { max-width: 460px; margin-top: 0; margin-right: 64px; }
-    .spec :global(.spec__tag) { right: -64px; bottom: auto; top: -24px; }
+    .spec { max-width: 460px; margin-top: 0; }
+    .spec :global(.spec__tag) { right: 12px; bottom: auto; top: calc(100% - 10px); }
     .about, .contact__grid { grid-template-columns: minmax(0, 1fr); }
     .repos { grid-template-columns: minmax(0, 1fr); }
     .log__row { grid-template-columns: minmax(0, 1fr); }

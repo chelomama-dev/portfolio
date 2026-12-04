@@ -1,9 +1,9 @@
 ---
 title: AppClientesEstadística
-summary: Trabajo final del Summer Camp de Tracasa. Áreas de clientes y estadística de una aplicación .NET, desarrolladas en un equipo Scrum con Azure DevOps.
+summary: Proyecto final del Summer Camp de Tracasa. Áreas de clientes y estadística de una aplicación .NET, hechas en un equipo Scrum con Azure DevOps.
 status: Terminado
 featured: false
-order: 3
+order: 4
 repo: https://github.com/chelomama-dev/AppClientesEstadistica
 stack: ['.NET', 'EF Core', 'SignalR', 'Identity (JWT)', 'Serilog', 'Azure App Service', 'Azure DevOps', 'Angular']
 highlights:
@@ -14,12 +14,11 @@ highlights:
 
 ## Contexto
 
-Proyecto final del Summer Camp de Tracasa en desarrollo .NET, Angular, Scrum y Azure. Varios equipos construían partes
-de una misma aplicación; el mío se encargaba del **área de clientes** y del **área de estadística**.
+Proyecto final del Summer Camp de Tracasa sobre .NET, Angular, Scrum y Azure. Varios equipos construíamos partes de la misma aplicación; al mío nos tocaron el área de clientes y la de estadística.
 
-## Qué aprendí
+## Qué trabajé
 
-- Trabajar en un equipo **Scrum** real, con sprints, tablero y repositorio en **Azure DevOps**.
-- Backend en **.NET con EF Core**, **SignalR** para tiempo real e **Identity con JWT** para la autenticación.
-- Logging estructurado con **Serilog** y datos de prueba generados con **Bogus**.
-- Despliegue en **Azure App Service**.
+- Dinámica de equipo con sprints, tablero y repositorio compartido en Azure DevOps.
+- Backend en .NET con EF Core, actualizaciones en tiempo real con SignalR y autenticación con Identity y JWT.
+- Logs estructurados con Serilog y generación de datos de prueba con Bogus.
+- Despliegue en Azure App Service.
