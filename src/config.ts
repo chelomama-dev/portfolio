@@ -10,13 +10,14 @@ export const SITE = {
   role: 'Backend .NET · Azure · DevOps',
   location: 'Burlada, Navarra',
   available: true, // muestra la pastilla "Abierto a nuevas oportunidades"
+  heroTitle: 'Desarrollo de APIs en .NET y despliegues en Azure',
   tagline:
-    'Desarrollador backend en C# y .NET. Construyo APIs y plataformas cloud-native en Azure, con infraestructura como código, pipelines CI/CD y tests de verdad.',
+    'Desarrollo APIs y servicios backend con C# y .NET, gestionando su infraestructura en Azure mediante Bicep y automatizando los despliegues con GitHub Actions. Trabajo con SQL Server para la integración y validación de datos.',
   description:
-    'Roberto López Barbarin, desarrollador backend .NET especializado en Azure, DevOps/CI-CD e infraestructura como código.',
+    'Roberto López Barbarin, desarrollador backend .NET con experiencia en Azure, CI/CD e infraestructura como código.',
   about: [
-    'Llevo desde octubre de 2024 desarrollando backend en C# y .NET con SQL Server. En mi empresa, una pyme con todo on-premise, actúo como senior de facto: gestiono proyectos, tomo las decisiones técnicas y propuse e implanté Azure DevOps con pipelines que compilan y validan cada entrega.',
-    'Fuera del trabajo me especializo en Azure: mis proyectos personales son plataformas completas con Container Apps, Service Bus, Key Vault e identidades gestionadas, desplegadas con Bicep y GitHub Actions, con cientos de tests contra SQL Server real y observabilidad con OpenTelemetry.',
+    'Desde octubre de 2024 desarrollo backend en C# y .NET con SQL Server en una pyme con todo on-premise. Al ser un equipo pequeño, llevo proyectos de principio a fin, tomo decisiones técnicas y puse en marcha Azure DevOps para compilar y validar cada entrega.',
+    'Por mi cuenta trabajo sobre Azure. Mis proyectos personales corren en Container Apps con Service Bus, Key Vault e identidades gestionadas, desplegados con Bicep y GitHub Actions. Pruebo el backend con xUnit y Testcontainers sobre SQL Server real y mido lo que pasa con OpenTelemetry.',
   ],
   email: 'rlopezbarbarin@gmail.com',
   // CV descargable: se genera desde cv/*.html con cv/build.sh. Cada botón solo aparece si su PDF existe.
