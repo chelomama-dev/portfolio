@@ -1,0 +1,33 @@
+# Low-noise Dependabot (https://github.com/chelomama-dev/github-standard):
+# - Version updates: monthly, one grouped PR per ecosystem, never more than one open at a time, and a 7-day cooldown
+#   that skips releases younger than a week.
+# - Security updates: grouped per ecosystem. Which alerts get a PR is decided by the repo's auto-triage rule
+#   (high and critical only); repo-level "Dependabot security updates" stays off. The cooldown doesn't delay them.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
+    groups:
+      npm:
+        applies-to: version-updates
+        patterns: ["*"]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 1
+    groups:
+      actions:
+        patterns: ["*"]
