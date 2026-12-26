@@ -59,6 +59,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   font-stretch: 100%;
+  word-spacing: .04em; /* el kerning de Archivo se come el espacio junto a mayúsculas («ERP de») */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -72,6 +73,13 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 .container { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Saltar al contenido: oculto hasta que recibe el foco con el teclado */
+.skip-link {
+  position: fixed; left: 8px; top: 8px; z-index: 100; padding: 12px 20px;
+  background: var(--ink); color: var(--cotton); font-weight: 700;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
 
 /* ── Voz display: mayúsculas condensadas, nombre literal entre comillas ── */
 .display {
@@ -80,6 +88,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   font-weight: 850;
   text-transform: uppercase;
   letter-spacing: -0.01em;
+  word-spacing: .12em; /* el espacio de Archivo condensada es tan estrecho que las palabras se pegan */
   line-height: 0.92;
 }
 .q::before { content: '\201C'; }
@@ -91,6 +100,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  word-spacing: .08em;
   font-size: 0.8125rem;
 }
 
@@ -116,7 +126,7 @@ code, pre, kbd { font-family: var(--font-mono); }
   border: 2px solid var(--ink);
   background: var(--cotton); color: var(--ink);
   font-stretch: 78%; font-weight: 750; font-size: 1rem;
-  text-transform: uppercase; letter-spacing: 0.05em;
+  text-transform: uppercase; letter-spacing: 0.05em; word-spacing: .1em;
   overflow: hidden; isolation: isolate;
   transition: padding .35s var(--ease-out), background-color .2s;
 }
@@ -171,7 +181,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 .link-arrow {
   display: inline-flex; gap: 8px; align-items: center;
-  font-stretch: 80%; font-weight: 750; text-transform: uppercase; letter-spacing: .05em; font-size: .9375rem;
+  font-stretch: 80%; font-weight: 750; text-transform: uppercase; letter-spacing: .05em; word-spacing: .08em; font-size: .9375rem;
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: currentColor;
   transition: text-decoration-color .2s;
 }
@@ -185,7 +195,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 .prose { max-width: var(--prose); font-size: 1.125rem; line-height: 1.7; }
 .prose > * + * { margin-top: 1.1em; }
 .prose h2 {
-  font-stretch: 70%; font-weight: 850; text-transform: uppercase; font-size: 2.25rem; line-height: 1;
+  font-stretch: 70%; font-weight: 850; text-transform: uppercase; font-size: 2.25rem; line-height: 1; word-spacing: .12em;
   margin-top: 2.2em; padding-top: 14px; border-top: 2px solid var(--ink);
 }
 .prose h2::before { content: '\201C'; }

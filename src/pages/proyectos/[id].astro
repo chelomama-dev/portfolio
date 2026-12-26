@@ -32,7 +32,7 @@ const wip = status === 'En desarrollo';
     <div class:list={['hazard', !wip && 'hazard--solid']} aria-hidden="true"></div>
 
     {shots.length > 0 && (
-      <div class="container shots">
+      <div class="container shots" role="region" aria-label="Capturas" tabindex="0">
         {shots.map((s) => (
           <figure>
             <Image src={s.src} alt={s.alt} loading="eager" widths={[320, 640]} sizes="(max-width: 700px) 72vw, 320px" width={640} />

@@ -39,6 +39,5 @@ const otherRepos = (await getRepos()).filter((r) => r.description && !featuredRe
   .page-head h1 { font-size: clamp(3.5rem, 10vw, 8rem); }
   .crates { display: grid; gap: 28px; }
   .sub { font-size: clamp(2rem, 4vw, 3rem); margin: 80px 0 8px; padding-bottom: 14px; border-bottom: 2px solid var(--ink); }
-  .repos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
-  @media (max-width: 860px) { .repos { grid-template-columns: minmax(0, 1fr); } }
+  .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 32px; }
 </style>

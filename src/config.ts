@@ -83,7 +83,7 @@ export type TimelineItem = {
 
 export const EXPERIENCE: TimelineItem[] = [
   {
-    period: 'Oct 2024 — Actualidad',
+    period: 'Oct 2024 – Actualidad',
     title: 'Software Developer (.NET Backend & Web)',
     place: 'Telco SL',
     current: true,
