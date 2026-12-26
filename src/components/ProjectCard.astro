@@ -1,9 +1,11 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
-const { project, headingLevel = 'h3' } = Astro.props;
+import { routes, text, type Lang } from '../i18n';
+import type { Project } from '../lib/projects';
+interface Props { project: Project; lang: Lang; headingLevel?: 'h2' | 'h3' }
+const { project, lang, headingLevel = 'h3' } = Astro.props;
+const t = text[lang].projects;
 const { title, summary, stack, status, year, highlights, links, shots } = project.data;
 const wip = status === 'En desarrollo';
 const shot = shots[0];
@@ -12,8 +14,8 @@ const H = headingLevel;
 <article class:list={['crate plate', shot && 'has-shot']}>
   <div class="crate__spec">
     <dl>
-      <div><dt class="caps">Estado</dt><dd><span class:list={['status', wip && 'status--wip']}>{status}</span></dd></div>
-      {year && <div><dt class="caps">Año</dt><dd class="mono">{year}</dd></div>}
+      <div><dt class="caps">{t.status}</dt><dd><span class:list={['status', wip && 'status--wip']}>{t.statuses[status]}</span></dd></div>
+      {year && <div><dt class="caps">{t.year}</dt><dd class="mono">{year}</dd></div>}
     </dl>
   </div>
   <div class="crate__body">
@@ -32,8 +34,8 @@ const H = headingLevel;
       {links.map((l) => (
         <a href={l.href} class="btn btn--sm" target="_blank" rel="noopener"><Icon name={l.icon} />{l.label}</a>
       ))}
-      <a href={`/proyectos/${project.id}`} class="crate__cta link-arrow" aria-label={`Ver caso de estudio de ${title}`}>
-        Ver caso de estudio <Icon name="arrow" size={18} />
+      <a href={routes[lang].project(project.id)} class="crate__cta link-arrow" aria-label={`${t.caseStudyOf} ${title}`}>
+        {t.caseStudy} <Icon name="arrow" size={18} />
       </a>
     </div>
   </div>

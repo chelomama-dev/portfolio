@@ -36,12 +36,11 @@ Un desarrollador con ~2 años de experiencia que en su trabajo actúa como senio
 - **Stack:** Astro 7 (estático, sin JS por defecto), MDX, RSS, sitemap; Archivo (variable, con eje de anchura) y JetBrains Mono vía Fontsource.
 - **Despliegue:** Cloudflare Workers con static assets (`wrangler.jsonc`), sin código de servidor. Página 404 propia.
 - **Repos de GitHub:** se leen de la API en tiempo de build (`src/lib/github.ts`); solo se listan los que no tienen caso de estudio.
-- **Fuente de verdad de datos personales:** `src/config.ts`, que a su vez solo recoge lo que está en `claude-job-finder/perfil.md`. Nada que no esté allí.
+- **Fuente de verdad de datos personales:** `src/config.ts` y `src/i18n/`, que solo recogen lo que está en `claude-job-finder/perfil.md`. Nada que no esté allí.
 - **Contenido validado por esquema** en `src/content.config.ts`: el build falla si falta un campo obligatorio.
 - **Estados de proyecto honestos:** `En producción`, `En desarrollo`, `Terminado`. "En producción" solo si cualquiera puede entrar y usarlo hoy: ahora mismo, solo Yuzuy. El entorno de Azure de Plumy se borró en noviembre de 2026 y Peary no se ha desplegado nunca.
-- **Idioma:** solo español. Los ADRs y el código de los repos están en inglés.
-- **Pendiente / sin decidir:**
-  - Cómo atender a la audiencia internacional con una web solo en español (decisión abierta).
+- **Idioma:** español en la raíz e inglés en `/en/`, con las mismas páginas y `hreflang`. El blog solo está en español. No se redirige según el navegador: el visitante cambia desde la cabecera. Los ADRs y el código de los repos están en inglés.
+- **CV en la cabecera:** solo el del idioma de la página; en contacto salen los dos.
 
 ## Brand Commitments
 
@@ -53,7 +52,7 @@ Un desarrollador con ~2 años de experiencia que en su trabajo actúa como senio
 ## Evidence on Hand
 
 - **Casos de estudio** (`src/content/projects/`): Yuzuy (monitor de APIs, en producción: getyuzuy.com, app web y Google Play), Plumy (SaaS B2B para gestorías, terminado y sin desplegar), Peary (app familiar, en desarrollo), AppClientesEstadística (Summer Camp de Tracasa, terminado). Todos con repo público.
-- **Experiencia** en `src/config.ts`: Telco SL (oct 2024 – actualidad) con tres logros cuantificados; Summer Camp de Tracasa.
+- **Experiencia** en `src/i18n/`: Telco SL (oct 2024 – actualidad) con tres logros cuantificados; Summer Camp de Tracasa.
 - **Formación:** CFGS DAW y CFGS DAM. **Certificaciones:** AZ-900 (obtenida), AI-200 (en preparación).
 - **Blog:** sin posts todavía; el enlace del menú y el RSS aparecen solos al publicar el primero.
 - **No existen** y no se deben inventar: testimonios, clientes de Plumy, métricas de uso, logos de empresas, capturas que no sean de los proyectos reales, ni certificaciones o puestos que no estén en `perfil.md`.
