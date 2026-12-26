@@ -185,7 +185,7 @@ Monocromo industrial de algodón, tinta y nylon, con un solo naranja de alta vis
 
 Contenedor centrado de 1200 px como máximo con margen lateral fluido (16-40 px). Las secciones respiran con un relleno vertical de clamp(64px, 9vw, 112px) y abren con una cabecera de sección: título display a la izquierda, enlace con flecha a la derecha, filete de 2 px en `currentColor` debajo y 40 px hasta el contenido. La cabecera es sticky, de 68 px, con filete inferior de 2 px.
 
-Las placas de proyecto se apilan en una sola columna (28 px entre ellas), cada una como rejilla de tres franjas: ficha de especificación (220 px), cuerpo y canto (64 px) negro o rayado. Los listados (experiencia, stack, posts, repos) son filas separadas por filetes, no rejillas de tarjetas. El caso de estudio combina prosa a 68ch con una barra lateral sticky de 340 px.
+Las placas de proyecto se apilan en una sola columna (28 px entre ellas), cada una como rejilla de tres franjas: ficha de especificación (220 px), cuerpo y canto (64 px) negro o rayado. Si el proyecto tiene capturas reales (`shots`), la primera ocupa el lugar del canto (340 px). Los enlaces al producto van como botones pequeños junto a «Ver caso de estudio». Los listados (experiencia, stack, posts, repos) son filas separadas por filetes, no rejillas de tarjetas. El caso de estudio combina prosa a 68ch con una barra lateral sticky de 340 px.
 
 Puntos de corte observados: 960 px (hero, sobre mí, contacto, filas y casos de estudio pasan a una columna), 860 px (la cabecera parte la navegación en una segunda fila con scroll horizontal; las placas de proyecto se apilan con el canto como franja superior de 20 px), 640/520/480/420 px para ajustes finos.
 

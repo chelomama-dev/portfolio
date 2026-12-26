@@ -40,7 +40,7 @@
       <ul class="contact-row">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Burlada, Navarra (España)</span>
+          <span>Burlada, Navarra</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -61,7 +61,7 @@
     <section class="cv-section" aria-labelledby="sec-perfil">
       <h2 class="section-title" id="sec-perfil">Perfil Profesional</h2>
       <p class="summary-text">
-        Desarrollador backend en <strong>C# y .NET</strong> con 2 años de experiencia en producción, actuando como senior de facto: gestiono proyectos, tomo decisiones técnicas e implanté <strong>CI/CD con Azure DevOps</strong> en mi equipo. En mis proyectos construyo plataformas <strong>cloud-native en Azure</strong> (Container Apps, Service Bus, Key Vault, Managed Identities) con <strong>Bicep</strong>, <strong>GitHub Actions</strong>, <strong>Clean Architecture</strong>, cientos de tests sobre SQL Server real y observabilidad con <strong>OpenTelemetry</strong>.
+        Desarrollador backend en <strong>C# y .NET</strong> con 2 años de experiencia en producción, actuando como senior de facto: gestiono proyectos, tomo decisiones técnicas e implanté <strong>CI/CD con Azure DevOps</strong> en mi equipo. Por mi cuenta he desarrollado y tengo en producción <strong>Yuzuy</strong>, un monitor de APIs en <strong>Azure</strong> con app web y app en Google Play. Trabajo con <strong>Container Apps</strong>, <strong>Bicep</strong>, <strong>GitHub Actions</strong> y tests sobre SQL Server real.
       </p>
     </section>
 
@@ -111,37 +111,51 @@
       <article class="entry">
         <div class="entry-header">
           <div class="entry-title-group">
-            <h3 class="entry-title">Plumy — Plataforma SaaS B2B Multi-Tenant en Azure</h3>
-            <a class="entry-link" href="https://github.com/chelomama-dev/plumy" target="_blank" rel="noopener">github.com/chelomama-dev/plumy</a>
+            <h3 class="entry-title">Yuzuy: monitor de APIs y webs</h3>
+            <a class="entry-link" href="https://getyuzuy.com" target="_blank" rel="noopener">getyuzuy.com</a>
           </div>
-          <span class="entry-meta">SaaS B2B · Azure</span>
+          <span class="entry-meta">En producción · Azure y Google Play</span>
         </div>
-        <p class="entry-stack">.NET 10 · EF Core 10 · Clean Architecture · Azure Container Apps · Service Bus · KEDA · Azure SQL · Bicep · xUnit · Testcontainers · OpenTelemetry</p>
+        <p class="entry-stack">.NET 10 · Minimal APIs · EF Core 10 · Container Apps · Azure SQL · Key Vault · Entra ID · Bicep · Flutter</p>
         <ul class="entry-bullets">
-          <li>Procesa facturas de proveedores para gestorías: las lee con <strong>Document Intelligence</strong>, sugiere la cuenta contable (histórico y después <strong>LLM en Microsoft Foundry</strong> con <em>structured outputs</em>) y las valida con reglas deterministas.</li>
-          <li><strong>Clean Architecture</strong> multi-tenant; ingesta asíncrona con <strong>Blob Storage + Service Bus</strong> y un worker en <strong>Container Apps</strong> que escala a cero con <strong>KEDA</strong>; concurrencia optimista (<code>rowversion</code>, <code>ETag</code>/<code>If-Match</code> → 412), webhooks de Stripe y 12 ADRs en inglés.</li>
-          <li>Infraestructura 100% en <strong>Bicep</strong> desplegada con <strong>GitHub Actions (OIDC)</strong> y <strong>Managed Identities</strong>, sin secretos. <strong>+600 tests</strong> (xUnit + Testcontainers sobre SQL Server real) y <strong>OpenTelemetry + Application Insights</strong>.</li>
+          <li>Comprueba APIs, webs y certificados SSL 24/7 y avisa por push y email enseñando qué ha cambiado en la respuesta. Con app web y app Android <strong>publicada en Google Play</strong>. Open source (<a class="entry-link" href="https://github.com/chelomama-dev/yuzuy" target="_blank" rel="noopener">github.com/chelomama-dev/yuzuy</a>).</li>
+          <li>API y worker en <strong>.NET 10</strong> sobre <strong>Container Apps</strong>, con <strong>Managed Identities</strong>, infraestructura en <strong>Bicep</strong> e imágenes publicadas con <strong>GitHub Actions</strong>. Protección SSRF a nivel de socket, secretos cifrados y datos aislados por equipo.</li>
+          <li><strong>Coste:</strong> pasé la base de datos de Azure SQL serverless (unos 217 €/mes estimados con carga 24/7) a Basic (<strong>unos 5,60 €/mes</strong>).</li>
         </ul>
       </article>
 
       <article class="entry">
         <div class="entry-header">
           <div class="entry-title-group">
-            <h3 class="entry-title">Finances Hub — Integración Bancaria PSD2 &amp; Jobs Cloud</h3>
+            <h3 class="entry-title">Plumy: SaaS B2B multi-tenant para gestorías</h3>
+            <a class="entry-link" href="https://github.com/chelomama-dev/plumy" target="_blank" rel="noopener">github.com/chelomama-dev/plumy</a>
+          </div>
+          <span class="entry-meta">SaaS B2B · Terminado</span>
+        </div>
+        <p class="entry-stack">.NET 10 · EF Core 10 · Service Bus · KEDA · Azure SQL · Bicep · Testcontainers · OpenTelemetry · Angular</p>
+        <ul class="entry-bullets">
+          <li>Procesa facturas de proveedores para gestorías: las lee con <strong>Document Intelligence</strong>, sugiere la cuenta contable (histórico y después <strong>LLM en Microsoft Foundry</strong> con <em>structured outputs</em>) y las valida con reglas deterministas.</li>
+          <li><strong>Clean Architecture</strong> con ingesta asíncrona (<strong>Blob Storage + Service Bus</strong>), un worker que escala a cero con <strong>KEDA</strong> y concurrencia optimista (<code>ETag</code>/<code>If-Match</code> → 412). Infraestructura en <strong>Bicep</strong>, <strong>GitHub Actions con OIDC</strong> y <strong>+600 tests</strong> con Testcontainers.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <div class="entry-title-group">
+            <h3 class="entry-title">Finances Hub: integración bancaria PSD2</h3>
             <a class="entry-link" href="https://github.com/chelomama-dev/finances-hub" target="_blank" rel="noopener">github.com/chelomama-dev/finances-hub</a>
           </div>
           <span class="entry-meta">API Integration · Azure</span>
         </div>
-        <p class="entry-stack">.NET 10 · Minimal APIs · EF Core 10 · Container Apps Jobs · Azure Key Vault · Entra ID · .NET Aspire 13 · Docker · Bicep</p>
         <ul class="entry-bullets">
-          <li>API <em>contract-first</em> (<code>OpenAPI</code> + <code>ProblemDetails</code>) que lee cuentas bancarias vía <strong>PSD2 (Enable Banking)</strong> con <strong>JWT RS256</strong> y clave en <strong>Key Vault</strong>; sincronización programada con <strong>Container Apps Jobs</strong> sobre Azure SQL Serverless, entorno local con <strong>.NET Aspire + Docker</strong> y NuGet Audit en CI. App Android en Flutter. <em>En desarrollo.</em></li>
+          <li>API <em>contract-first</em> que lee cuentas bancarias vía <strong>PSD2 (Enable Banking)</strong> con <strong>JWT RS256</strong> y clave en <strong>Key Vault</strong>, y sincronización programada con <strong>Container Apps Jobs</strong>. <em>En desarrollo.</em></li>
         </ul>
       </article>
 
       <article class="entry">
         <div class="entry-header">
           <div class="entry-title-group">
-            <h3 class="entry-title">AppClientesEstadística — Summer Camp Tracasa</h3>
+            <h3 class="entry-title">AppClientesEstadística: Summer Camp Tracasa</h3>
             <a class="entry-link" href="https://github.com/chelomama-dev/AppClientesEstadistica" target="_blank" rel="noopener">github.com/chelomama-dev/AppClientesEstadistica</a>
           </div>
           <span class="entry-meta">Scrum · Azure</span>

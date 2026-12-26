@@ -38,7 +38,7 @@ Un desarrollador con ~2 años de experiencia que en su trabajo actúa como senio
 - **Repos de GitHub:** se leen de la API en tiempo de build (`src/lib/github.ts`); solo se listan los que no tienen caso de estudio.
 - **Fuente de verdad de datos personales:** `src/config.ts`, que a su vez solo recoge lo que está en `claude-job-finder/perfil.md`. Nada que no esté allí.
 - **Contenido validado por esquema** en `src/content.config.ts`: el build falla si falta un campo obligatorio.
-- **Estados de proyecto honestos:** `Desplegado en Azure`, `En desarrollo`, `Terminado`. Plumy es "Desplegado en Azure", nunca "En producción", mientras no tenga clientes.
+- **Estados de proyecto honestos:** `En producción`, `En desarrollo`, `Terminado`. "En producción" solo si cualquiera puede entrar y usarlo hoy: ahora mismo, solo Yuzuy. El entorno de Azure de Plumy se borró en noviembre de 2026 y Peary no se ha desplegado nunca.
 - **Idioma:** solo español. Los ADRs y el código de los repos están en inglés.
 - **Pendiente / sin decidir:**
   - Cómo atender a la audiencia internacional con una web solo en español (decisión abierta).
@@ -47,15 +47,15 @@ Un desarrollador con ~2 años de experiencia que en su trabajo actúa como senio
 
 - Nombre: **Roberto López Barbarin** (corto: Roberto López; iniciales: RL).
 - Rol: **Backend .NET · Azure · DevOps**. Ubicación: Burlada, Navarra. Idiomas: español nativo, inglés C1.
-- Tono: primera persona, directo y concreto, con cifras reales en lugar de adjetivos ("de más de 6 s a menos de 1 s", "más de 600 tests").
+- Tono: el de la skill `roberto-voice` (registro «portfolio»): primera persona, directo y concreto, con cifras reales en lugar de adjetivos ("de más de 6 s a menos de 1 s", "más de 600 tests").
 - Pastilla "Abierto a nuevas oportunidades" controlada por `SITE.available`.
 
 ## Evidence on Hand
 
-- **Casos de estudio** (`src/content/projects/`): Plumy (SaaS B2B para gestorías, desplegado en Azure), Finances Hub (monitor financiero PSD2, en desarrollo), AppClientesEstadística (Summer Camp de Tracasa, terminado). Todos con repo público.
+- **Casos de estudio** (`src/content/projects/`): Yuzuy (monitor de APIs, en producción: getyuzuy.com, app web y Google Play), Plumy (SaaS B2B para gestorías, terminado y sin desplegar), Peary (app familiar, en desarrollo), AppClientesEstadística (Summer Camp de Tracasa, terminado). Todos con repo público.
 - **Experiencia** en `src/config.ts`: Telco SL (oct 2024 – actualidad) con tres logros cuantificados; Summer Camp de Tracasa.
 - **Formación:** CFGS DAW y CFGS DAM. **Certificaciones:** AZ-900 (obtenida), AI-200 (en preparación).
-- **Blog:** un único post, `por-que-astro.md`, marcado como post de ejemplo.
+- **Blog:** sin posts todavía; el enlace del menú y el RSS aparecen solos al publicar el primero.
 - **No existen** y no se deben inventar: testimonios, clientes de Plumy, métricas de uso, logos de empresas, capturas que no sean de los proyectos reales, ni certificaciones o puestos que no estén en `perfil.md`.
 
 ## Product Principles

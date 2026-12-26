@@ -5,6 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 CHROME="${CHROME:-$(ls ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | tail -1 || true)}"
+CHROME="${CHROME:-$(ls ~/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux*/chrome-headless-shell 2>/dev/null | tail -1 || true)}"
 CHROME="${CHROME:-$(command -v chromium || command -v chromium-browser || command -v google-chrome || true)}"
 [ -x "$CHROME" ] || { echo "No encuentro Chrome/Chromium. Define CHROME=/ruta/al/binario" >&2; exit 1; }
 

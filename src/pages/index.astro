@@ -15,23 +15,19 @@ const posts = (await getCollection('blog', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 const projectRepos = new Set((await getCollection('projects')).map((p) => p.data.repo));
-// Solo repos sin caso de estudio: aparecen solos cuando publiques algo nuevo
-const repos = (await getRepos()).filter((r) => !projectRepos.has(r.url)).slice(0, 6);
+// Solo repos sin caso de estudio y con descripción: para que uno salga aquí, ponle descripción en GitHub
+const repos = (await getRepos()).filter((r) => r.description && !projectRepos.has(r.url)).slice(0, 6);
 ---
 <Base>
   <!-- HERO -->
   <section class="hero">
     <div class="container hero__inner">
       <div class="hero__copy">
-        <p class="hero__role">{SITE.role}</p>
         <h1 class="display hero__title">{SITE.heroTitle}</h1>
         <p class="hero__tagline">{SITE.tagline}</p>
         <div class="hero__cta">
           <a href="#contacto" class="btn btn--primary">Contactar <Icon name="arrow" /></a>
-          <a href="/proyectos" class="btn">Ver proyectos</a>
-          {cvLinks.map((c) => (
-            <a href={c.href} class="btn" download title={c.title} hreflang={c.lang}><Icon name="download" />{c.label}</a>
-          ))}
+          <a href="/proyectos/yuzuy" class="btn">Ver Yuzuy</a>
         </div>
       </div>
 
@@ -163,8 +159,8 @@ const repos = (await getRepos()).filter((r) => !projectRepos.has(r.url)).slice(0
       <h2 class="display contact__title">“¿Hablamos?”</h2>
       <div class="contact__grid">
         <p class="contact__text">
-          Busco un puesto de backend .NET trabajando con Azure e infraestructura como código. Si tienes una vacante o quieres hablar
-          de algún proyecto, escríbeme.
+          Busco un puesto de backend .NET donde pueda trabajar con Azure e infraestructura como código. Si tienes una vacante, o te
+          apetece hablar de algún proyecto, escríbeme.
         </p>
         <div class="contact__actions">
           <a href={`mailto:${SITE.email}`} class="contact__mail">{SITE.email}</a>
@@ -172,6 +168,7 @@ const repos = (await getRepos()).filter((r) => !projectRepos.has(r.url)).slice(0
             <a href={`mailto:${SITE.email}`} class="btn btn--primary"><Icon name="mail" /> Enviar email</a>
             <a href={SITE.social.linkedin} class="btn" target="_blank" rel="noopener"><Icon name="linkedin" /> LinkedIn</a>
             <a href={SITE.social.github} class="btn" target="_blank" rel="noopener"><Icon name="github" /> GitHub</a>
+            <a href={SITE.social.x} class="btn" target="_blank" rel="noopener"><Icon name="x" /> X</a>
             {cvLinks.map((c) => (
               <a href={c.href} class="btn" download title={c.title} hreflang={c.lang}><Icon name="download" />{c.label}</a>
             ))}
@@ -190,13 +187,8 @@ const repos = (await getRepos()).filter((r) => !projectRepos.has(r.url)).slice(0
     gap: 40px 48px; align-items: start;
     padding-block: clamp(40px, 6vw, 80px) clamp(56px, 7vw, 96px);
   }
-  .hero__role {
-    display: inline-block; padding: 6px 12px;
-    background: var(--ink); color: var(--cotton);
-    font-stretch: 78%; font-weight: 750; font-size: .875rem; text-transform: uppercase; letter-spacing: .06em;
-  }
   .hero__title {
-    margin-top: 20px; max-width: none;
+    max-width: none;
     font-stretch: 92%;
     font-size: clamp(2rem, 3.8vw, 3.25rem); line-height: 1.08; letter-spacing: -0.015em;
   }

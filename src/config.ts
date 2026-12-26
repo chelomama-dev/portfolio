@@ -10,14 +10,15 @@ export const SITE = {
   role: 'Backend .NET · Azure · DevOps',
   location: 'Burlada, Navarra',
   available: true, // muestra la pastilla "Abierto a nuevas oportunidades"
-  heroTitle: 'Desarrollo de APIs en .NET y despliegues en Azure',
+  heroTitle: 'Desarrollo APIs en .NET y las llevo a producción en Azure',
   tagline:
-    'Desarrollo APIs y servicios backend con C# y .NET, gestionando su infraestructura en Azure mediante Bicep y automatizando los despliegues con GitHub Actions. Trabajo con SQL Server para la integración y validación de datos.',
+    'En el trabajo hago backend con C#, .NET y SQL Server. Por mi cuenta he montado Yuzuy, un monitor de APIs que ya está en producción en Azure y publicado en Google Play.',
   description:
     'Roberto López Barbarin, desarrollador backend .NET con experiencia en Azure, CI/CD e infraestructura como código.',
   about: [
-    'Desde octubre de 2024 desarrollo backend en C# y .NET con SQL Server en una pyme con todo on-premise. Al ser un equipo pequeño, llevo proyectos de principio a fin, tomo decisiones técnicas y puse en marcha Azure DevOps para compilar y validar cada entrega.',
-    'Por mi cuenta trabajo sobre Azure. Mis proyectos personales corren en Container Apps con Service Bus, Key Vault e identidades gestionadas, desplegados con Bicep y GitHub Actions. Pruebo el backend con xUnit y Testcontainers sobre SQL Server real y mido lo que pasa con OpenTelemetry.',
+    'Llevo desde octubre de 2024 haciendo backend en C# y .NET con SQL Server en una pyme donde todo es on-premise. Somos un equipo pequeño, así que me toca llevar proyectos de principio a fin y tomar decisiones técnicas. También propuse meter Azure DevOps, y ahora cada entrega se compila y se valida en un pipeline.',
+    'Como en el trabajo no toco la nube, Azure lo aprendo con proyectos propios. Con Yuzuy me ha tocado todo: el backend, la infraestructura en Bicep, la app móvil, pasar la revisión de Google Play y vigilar que la factura de Azure no se dispare. Flutter no es lo mío, pero necesitaba una app y me puse con ello.',
+    'De vez en cuando cuento en X lo que voy haciendo.',
   ],
   email: 'rlopezbarbarin@gmail.com',
   // CV descargable: se genera desde cv/*.html con cv/build.sh. Cada botón solo aparece si su PDF existe.
@@ -28,6 +29,7 @@ export const SITE = {
   social: {
     github: 'https://github.com/chelomama-dev',
     linkedin: 'https://www.linkedin.com/in/rlopezbarbarin',
+    x: 'https://x.com/chelomama_dev',
   },
   githubUser: 'chelomama-dev',
   languages: 'Español nativo · Inglés C1',
@@ -86,11 +88,11 @@ export const EXPERIENCE: TimelineItem[] = [
     place: 'Telco SL',
     current: true,
     description:
-      'Varios ERP de tráfico y un sistema de control de presencia. APIs REST en C#/.NET, SQL Server con Entity Framework e integración con APIs de terceros, todo on-premise.',
+      'Trabajo en varios ERP de tráfico y en un sistema de control de presencia: APIs REST en C#/.NET, SQL Server con Entity Framework e integraciones con APIs de terceros. Todo on-premise.',
     highlights: [
       'Bajé una consulta de más de 6 s a menos de 1 s en una pantalla con más de 40 usuarios a la vez, con paginación en el backend.',
-      'Detecté y corregí una fuga de memoria por instancias de DbContext mal liberadas, con IDbContextFactory.',
-      'Propuse e implanté Azure DevOps en el equipo, con pipelines que compilan y validan cada entrega.',
+      'Encontré una fuga de memoria (instancias de DbContext que no se liberaban) y la arreglé con IDbContextFactory.',
+      'Propuse e implanté Azure DevOps en el equipo. Los pipelines compilan y validan cada entrega.',
     ],
   },
   {
