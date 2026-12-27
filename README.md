@@ -15,9 +15,10 @@ Web personal estática hecha con [Astro](https://astro.build): proyectos, blog, 
 
 - **Datos personales, experiencia, stack y certificaciones** → `src/config.ts`
 - **Proyectos (casos de estudio)** → un `.md` por proyecto en `src/content/projects/`
-- **Posts del blog** → un `.md`/`.mdx` por post en `src/content/blog/` (`draft: true` lo oculta en producción)
-- **Repos de GitHub** → se leen de la API en tiempo de build (`src/lib/github.ts`). Con `GITHUB_TOKEN` en el entorno se evita el rate limit.
-- **Estilos y colores** → `src/styles/global.css` (tokens de tema claro/oscuro)
+- **Enlaces y capturas de un proyecto** → `links` y `shots` en su frontmatter; las imágenes, en `src/assets/`
+- **Posts del blog** → un `.md`/`.mdx` por post en `src/content/blog/` (`draft: true` lo oculta en producción). El enlace del menú y el RSS solo salen si hay algún post
+- **Repos de GitHub** → solo salen los que tienen descripción en GitHub. Se leen de la API en tiempo de build (`src/lib/github.ts`). Con `GITHUB_TOKEN` en el entorno se evita el rate limit.
+- **Estilos y colores** → `src/styles/global.css` (tokens y clases comunes; la web solo tiene tema claro)
 - **CV en PDF** → se edita en `cv/cv-es.html` y `cv/cv-en.html`; `./cv/build.sh` regenera `public/cv/*.pdf` (una A4, sin teléfono: es público)
 - **Dominio** → `rlopezbarbarin.dev`: `site` en `astro.config.mjs` (sobrescribible con `SITE_URL`) y `routes` en `wrangler.jsonc`
 

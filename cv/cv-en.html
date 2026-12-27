@@ -40,7 +40,7 @@
       <ul class="contact-row">
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span>Burlada, Navarra, Spain (CET)</span>
+          <span>Navarra, Spain (CET)</span>
         </li>
         <li>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -61,7 +61,7 @@
     <section class="cv-section" aria-labelledby="sec-summary">
       <h2 class="section-title" id="sec-summary">Professional Summary</h2>
       <p class="summary-text">
-        Backend developer in <strong>C# and .NET</strong> with 2 years of production experience, working as a de facto senior: I run projects, make technical decisions and rolled out <strong>CI/CD with Azure DevOps</strong> in my team. In my own projects I build <strong>cloud-native platforms on Azure</strong> (Container Apps, Service Bus, Key Vault, Managed Identities) with <strong>Bicep</strong>, <strong>GitHub Actions</strong>, <strong>Clean Architecture</strong>, hundreds of tests against real SQL Server and <strong>OpenTelemetry</strong> observability.
+        Backend developer in <strong>C# and .NET</strong> with 2 years of production experience, working as a de facto senior: I run projects, make technical decisions and rolled out <strong>CI/CD with Azure DevOps</strong> in my team. On my own I built and run <strong>Yuzuy</strong> in production, an API monitor on <strong>Azure</strong> with a web app and an Android app on Google Play. I work with <strong>Container Apps</strong>, <strong>Bicep</strong>, <strong>GitHub Actions</strong> and tests against real SQL Server.
       </p>
     </section>
 
@@ -111,37 +111,51 @@
       <article class="entry">
         <div class="entry-header">
           <div class="entry-title-group">
-            <h3 class="entry-title">Plumy — Multi-Tenant B2B SaaS Platform on Azure</h3>
-            <a class="entry-link" href="https://github.com/chelomama-dev/plumy" target="_blank" rel="noopener">github.com/chelomama-dev/plumy</a>
+            <h3 class="entry-title">Yuzuy: API and website monitoring</h3>
+            <a class="entry-link" href="https://getyuzuy.com" target="_blank" rel="noopener">getyuzuy.com</a>
           </div>
-          <span class="entry-meta">Multi-Tenant SaaS · Azure</span>
+          <span class="entry-meta">In production · Azure and Google Play</span>
         </div>
-        <p class="entry-stack">.NET 10 · EF Core 10 · Clean Architecture · Azure Container Apps · Service Bus · KEDA · Azure SQL · Bicep · xUnit · Testcontainers · OpenTelemetry</p>
+        <p class="entry-stack">.NET 10 · Minimal APIs · EF Core 10 · Container Apps · Azure SQL · Key Vault · Entra ID · Bicep · Flutter</p>
         <ul class="entry-bullets">
-          <li>Processes supplier invoices for accounting firms: reads them with <strong>Document Intelligence</strong>, suggests the ledger account (history first, then an <strong>LLM on Microsoft Foundry</strong> with structured outputs) and validates them with deterministic rules.</li>
-          <li>Multi-tenant <strong>Clean Architecture</strong>; async ingestion via <strong>Blob Storage + Service Bus</strong> and a worker on <strong>Container Apps</strong> scaling to zero with <strong>KEDA</strong>; optimistic concurrency (<code>rowversion</code>, <code>ETag</code>/<code>If-Match</code> → 412), Stripe webhooks and 12 ADRs.</li>
-          <li>Infrastructure 100% in <strong>Bicep</strong>, deployed with <strong>GitHub Actions (OIDC)</strong> and <strong>Managed Identities</strong> — no secrets. <strong>600+ tests</strong> (xUnit + Testcontainers against real SQL Server) and <strong>OpenTelemetry + Application Insights</strong>.</li>
+          <li>Checks APIs, websites and SSL certificates 24/7 and sends push and email alerts showing what changed in the response. Web app plus an Android app <strong>published on Google Play</strong>. Open source (<a class="entry-link" href="https://github.com/chelomama-dev/yuzuy" target="_blank" rel="noopener">github.com/chelomama-dev/yuzuy</a>).</li>
+          <li><strong>.NET 10</strong> API and worker on <strong>Container Apps</strong>, with <strong>Managed Identities</strong>, infrastructure in <strong>Bicep</strong> and images published by <strong>GitHub Actions</strong>. Socket-level SSRF protection, encrypted secrets and per-team data isolation.</li>
+          <li><strong>Cost:</strong> moved the database from Azure SQL serverless (an estimated €217/month under a 24/7 load) to Basic (<strong>about €5.60/month</strong>).</li>
         </ul>
       </article>
 
       <article class="entry">
         <div class="entry-header">
           <div class="entry-title-group">
-            <h3 class="entry-title">Finances Hub — PSD2 Banking Aggregator &amp; Scheduled Cloud Sync</h3>
+            <h3 class="entry-title">Plumy: multi-tenant B2B SaaS for accounting firms</h3>
+            <a class="entry-link" href="https://github.com/chelomama-dev/plumy" target="_blank" rel="noopener">github.com/chelomama-dev/plumy</a>
+          </div>
+          <span class="entry-meta">B2B SaaS · Finished</span>
+        </div>
+        <p class="entry-stack">.NET 10 · EF Core 10 · Service Bus · KEDA · Azure SQL · Bicep · Testcontainers · OpenTelemetry · Angular</p>
+        <ul class="entry-bullets">
+          <li>Processes supplier invoices for accounting firms: reads them with <strong>Document Intelligence</strong>, suggests the ledger account (history first, then an <strong>LLM on Microsoft Foundry</strong> with structured outputs) and validates them with deterministic rules.</li>
+          <li><strong>Clean Architecture</strong> with async ingestion (<strong>Blob Storage + Service Bus</strong>), a worker that scales to zero with <strong>KEDA</strong> and optimistic concurrency (<code>ETag</code>/<code>If-Match</code> → 412). Infrastructure in <strong>Bicep</strong>, <strong>GitHub Actions with OIDC</strong> and <strong>600+ tests</strong> with Testcontainers.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <div class="entry-title-group">
+            <h3 class="entry-title">Finances Hub: PSD2 banking integration</h3>
             <a class="entry-link" href="https://github.com/chelomama-dev/finances-hub" target="_blank" rel="noopener">github.com/chelomama-dev/finances-hub</a>
           </div>
           <span class="entry-meta">API Integration · Azure</span>
         </div>
-        <p class="entry-stack">.NET 10 · Minimal APIs · EF Core 10 · Container Apps Jobs · Azure Key Vault · Entra ID · .NET Aspire 13 · Docker · Bicep</p>
         <ul class="entry-bullets">
-          <li><em>Contract-first</em> API (<code>OpenAPI</code> + <code>ProblemDetails</code>) reading bank accounts through <strong>PSD2 (Enable Banking)</strong> with <strong>RS256 JWT</strong> signing keys in <strong>Key Vault</strong>; scheduled sync on <strong>Container Apps Jobs</strong> over Azure SQL Serverless, local setup with <strong>.NET Aspire + Docker</strong> and NuGet Audit in CI. Flutter Android app. <em>In progress.</em></li>
+          <li><em>Contract-first</em> API that reads bank accounts through <strong>PSD2 (Enable Banking)</strong> with <strong>RS256 JWT</strong> signing keys in <strong>Key Vault</strong>, and scheduled sync on <strong>Container Apps Jobs</strong>. <em>In progress.</em></li>
         </ul>
       </article>
 
       <article class="entry">
         <div class="entry-header">
           <div class="entry-title-group">
-            <h3 class="entry-title">AppClientesEstadística — Tracasa Summer Camp</h3>
+            <h3 class="entry-title">AppClientesEstadística: Tracasa Summer Camp</h3>
             <a class="entry-link" href="https://github.com/chelomama-dev/AppClientesEstadistica" target="_blank" rel="noopener">github.com/chelomama-dev/AppClientesEstadistica</a>
           </div>
           <span class="entry-meta">Scrum · Azure</span>

@@ -1,18 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, stack, status, year, highlights } = project.data;
+const { title, summary, stack, status, year, highlights, links, shots } = project.data;
 const wip = status === 'En desarrollo';
+const shot = shots[0];
 const H = headingLevel;
 ---
-<a href={`/proyectos/${project.id}`} class="crate plate">
+<article class:list={['crate plate', shot && 'has-shot']}>
   <div class="crate__spec">
     <dl>
       <div><dt class="caps">Estado</dt><dd><span class:list={['status', wip && 'status--wip']}>{status}</span></dd></div>
       {year && <div><dt class="caps">Año</dt><dd class="mono">{year}</dd></div>}
-      <div><dt class="caps">Piezas</dt><dd class="mono">{stack.length} tecnologías</dd></div>
     </dl>
   </div>
   <div class="crate__body">
@@ -27,18 +28,27 @@ const H = headingLevel;
       {stack.slice(0, 8).map((s) => <span class="tag">{s}</span>)}
       {stack.length > 8 && <span class="tag">+{stack.length - 8}</span>}
     </div>
-    <span class="crate__cta link-arrow">Ver caso de estudio <Icon name="arrow" size={18} /></span>
+    <div class="crate__links">
+      {links.map((l) => (
+        <a href={l.href} class="btn btn--sm" target="_blank" rel="noopener"><Icon name={l.icon} />{l.label}</a>
+      ))}
+      <a href={`/proyectos/${project.id}`} class="crate__cta link-arrow" aria-label={`Ver caso de estudio de ${title}`}>
+        Ver caso de estudio <Icon name="arrow" size={18} />
+      </a>
+    </div>
   </div>
-  <div class:list={['crate__edge', wip && 'is-wip']} aria-hidden="true"></div>
-</a>
+  {shot
+    ? <div class="crate__shot"><Image src={shot.src} alt={shot.alt} widths={[340, 680, 1080]} sizes="(max-width: 860px) 100vw, 340px" width={1080} /></div>
+    : <div class:list={['crate__edge', wip && 'is-wip']} aria-hidden="true"></div>}
+</article>
 
 <style>
   .crate {
     display: grid; grid-template-columns: 220px minmax(0, 1fr) 64px;
     transition: background-color .25s;
   }
-  .crate:hover { background-color: #f6f6f6; }
-  .crate__spec { padding: 32px 24px; border-right: 2px solid var(--ink); }
+  .crate:hover { background-color: color-mix(in srgb, var(--label) 40%, var(--cotton)); }
+  .crate__spec { padding: 32px 20px; border-right: 2px solid var(--ink); }
   dl { margin: 0; display: grid; gap: 20px; }
   dt { color: var(--ink-3); margin-bottom: 6px; }
   dd { margin: 0; }
@@ -50,13 +60,23 @@ const H = headingLevel;
   .crate__hl li { position: relative; padding-left: 24px; }
   .crate__hl li::before { content: ''; position: absolute; left: 2px; top: .58em; width: 9px; height: 9px; background: var(--ink); }
   .crate__stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .crate__cta { margin-top: 6px; align-self: flex-start; }
+  .crate__links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 6px; }
+  /* El enlace al caso de estudio cubre toda la placa; los demás enlaces van por encima */
+  .crate__cta::before { content: ''; position: absolute; inset: 0; }
+  .crate__links .btn { z-index: 2; }
+  .crate.has-shot { grid-template-columns: 190px minmax(0, 1fr) 340px; }
+  .crate__shot { border-left: 2px solid var(--ink); background: var(--ink); overflow: hidden; position: relative; }
+  .crate__shot :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
   .crate:hover .crate__cta :global(svg) { transform: translateX(4px); }
   .crate__edge { border-left: 2px solid var(--ink); background: var(--ink); }
   .crate__edge.is-wip { background: var(--stripe); }
 
+  @media (max-width: 1100px) {
+    .crate.has-shot { grid-template-columns: 196px minmax(0, 1fr) 220px; }
+  }
   @media (max-width: 860px) {
-    .crate { grid-template-columns: minmax(0, 1fr); }
+    .crate, .crate.has-shot { grid-template-columns: minmax(0, 1fr); }
+    .crate__shot { order: 0; height: 300px; border-left: 0; border-bottom: 2px solid var(--ink); }
     .crate__spec { order: 2; border-right: 0; border-top: 2px solid var(--ink); padding: 20px; }
     .crate__spec dl { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
     .crate__body { order: 1; padding: 24px 20px; }

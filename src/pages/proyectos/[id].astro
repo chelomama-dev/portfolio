@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
@@ -10,7 +11,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, stack, repo, demo, status, year, highlights } = project.data;
+const { title, summary, stack, repo, links, shots, status, year, highlights } = project.data;
 const wip = status === 'En desarrollo';
 ---
 <Base title={title} description={summary} type="article">
@@ -21,12 +22,25 @@ const wip = status === 'En desarrollo';
         <h1 class="display q">{title}</h1>
         <p class="lead">{summary}</p>
         <div class="links">
-          {repo && <a href={repo} class="btn btn--primary" target="_blank" rel="noopener"><Icon name="github" /> Ver el código</a>}
-          {demo && <a href={demo} class="btn" target="_blank" rel="noopener"><Icon name="external" /> Demo</a>}
+          {links.map((l, i) => (
+            <a href={l.href} class:list={['btn', i === 0 && 'btn--primary']} target="_blank" rel="noopener"><Icon name={l.icon} /> {l.label}</a>
+          ))}
+          {repo && <a href={repo} class:list={['btn', links.length === 0 && 'btn--primary']} target="_blank" rel="noopener"><Icon name="github" /> Ver el código</a>}
         </div>
       </div>
     </header>
     <div class:list={['hazard', !wip && 'hazard--solid']} aria-hidden="true"></div>
+
+    {shots.length > 0 && (
+      <div class="container shots" role="region" aria-label="Capturas" tabindex="0">
+        {shots.map((s) => (
+          <figure>
+            <Image src={s.src} alt={s.alt} loading="eager" widths={[320, 640]} sizes="(max-width: 700px) 72vw, 320px" width={640} />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
 
     <div class="container body">
       <div class="prose">
@@ -63,6 +77,14 @@ const wip = status === 'En desarrollo';
   .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
   .hazard--solid { background: var(--ink); height: 14px; }
 
+  .shots {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 320px)); justify-content: space-between; gap: 32px;
+    padding-top: clamp(48px, 7vw, 88px);
+  }
+  .shots figure { margin: 0; }
+  .shots :global(img) { width: 100%; height: auto; border: 2px solid var(--ink); }
+  .shots figcaption { margin-top: 12px; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+
   .body {
     display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px 72px; align-items: start;
     padding-block: clamp(48px, 7vw, 88px) var(--section);
@@ -83,6 +105,10 @@ const wip = status === 'En desarrollo';
   .stackbox__title { color: var(--ink-3); margin-bottom: 10px; }
   .stackbox__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 
+  @media (max-width: 700px) {
+    .shots { grid-template-columns: repeat(3, 72vw); justify-content: start; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; }
+    .shots figure { scroll-snap-align: start; }
+  }
   @media (max-width: 960px) {
     .body { grid-template-columns: minmax(0, 1fr); }
     .side { position: static; order: -1; }

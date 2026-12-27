@@ -1,7 +1,11 @@
 ---
+import { getCollection } from 'astro:content';
 import { NAV, SITE } from '../config';
 import { cvLinks } from '../lib/cv';
 import Icon from './Icon.astro';
+// El blog solo sale en el menú cuando hay algún post publicado
+const hasPosts = (await getCollection('blog', (p) => !p.data.draft)).length > 0;
+const nav = NAV.filter((item) => item.href !== '/blog' || hasPosts);
 const path = Astro.url.pathname;
 const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
 ---
@@ -13,7 +17,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
     </a>
     <nav aria-label="Principal">
       <ul>
-        {NAV.map((item) => (
+        {nav.map((item) => (
           <li>
             <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}><span class="q">{item.label}</span></a>
           </li>
@@ -45,11 +49,11 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
     background: var(--ink); color: var(--cotton);
     font-stretch: 70%; font-weight: 850; font-size: 1.125rem; letter-spacing: .02em;
   }
-  .brand__name { font-stretch: 75%; font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .01em; }
+  .brand__name { font-stretch: 75%; font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .01em; word-spacing: .1em; }
   nav ul { display: flex; gap: 4px 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
   nav a {
     display: block; padding: 8px 0;
-    font-stretch: 78%; font-weight: 700; font-size: .9375rem; text-transform: uppercase; letter-spacing: .05em;
+    font-stretch: 78%; font-weight: 700; font-size: .9375rem; text-transform: uppercase; letter-spacing: .05em; word-spacing: .12em;
     border-bottom: 3px solid transparent;
     transition: border-color .2s;
   }
@@ -68,7 +72,7 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
     nav ul { gap: 14px; justify-content: space-between; }
     nav a { font-size: .8125rem; font-stretch: 70%; letter-spacing: .03em; }
   }
-  @media (max-width: 420px) {
+  @media (max-width: 560px) {
     .brand__name { display: none; }
   }
 </style>

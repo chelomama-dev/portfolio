@@ -16,15 +16,18 @@ const blog = defineCollection({
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     summary: z.string(),
     stack: z.array(z.string()),
     highlights: z.array(z.string()).default([]),
     repo: z.url().optional(),
-    demo: z.url().optional(),
-    // Ojo: Plumy es 'Desplegado en Azure', nunca 'En producción' mientras no tenga clientes
-    status: z.enum(['Desplegado en Azure', 'En desarrollo', 'Terminado']).default('Terminado'),
+    // Dónde se puede ver o usar: landing, app web, Google Play…
+    links: z.array(z.object({ label: z.string(), href: z.url(), icon: z.enum(['external', 'play']).default('external') })).default([]),
+    // Capturas reales del producto; la primera sale en la tarjeta de la home
+    shots: z.array(z.object({ src: image(), alt: z.string(), caption: z.string() })).default([]),
+    // 'En producción' solo si cualquiera puede entrar y usarlo hoy (ahora mismo, solo Yuzuy)
+    status: z.enum(['En producción', 'En desarrollo', 'Terminado']).default('Terminado'),
     featured: z.boolean().default(false),
     order: z.number().default(99),
     year: z.number().optional(),
