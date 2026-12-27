@@ -1,19 +1,22 @@
 ---
 import { SITE } from '../config';
+import { text, type Lang } from '../i18n';
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const year = new Date().getFullYear();
-const hasPosts = (await getCollection('blog', (p) => !p.data.draft)).length > 0;
+const showRss = lang === 'es' && (await getCollection('blog', (p) => !p.data.draft)).length > 0;
 ---
 <footer class="footer on-nylon">
   <div class="container footer__inner">
-    <p>© {year} {SITE.name} · Hecho con Astro</p>
+    <p>© {year} {SITE.name} · {text[lang].footer}</p>
     <ul class="footer__links">
       <li><a href={SITE.social.github} target="_blank" rel="noopener"><Icon name="github" size={16} />GitHub</a></li>
       <li><a href={SITE.social.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={16} />LinkedIn</a></li>
       <li><a href={SITE.social.x} target="_blank" rel="noopener"><Icon name="x" size={16} />X</a></li>
       <li><a href={`mailto:${SITE.email}`}><Icon name="mail" size={16} />Email</a></li>
-      {hasPosts && <li><a href="/rss.xml"><Icon name="rss" size={16} />RSS</a></li>}
+      {showRss && <li><a href="/rss.xml"><Icon name="rss" size={16} />RSS</a></li>}
     </ul>
   </div>
 </footer>

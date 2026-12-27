@@ -1,21 +1,35 @@
 ---
 import { getCollection } from 'astro:content';
-import { NAV, SITE } from '../config';
+import { SITE } from '../config';
+import { routes, text, type Lang } from '../i18n';
 import { cvLinks } from '../lib/cv';
 import Icon from './Icon.astro';
-// El blog solo sale en el menú cuando hay algún post publicado
-const hasPosts = (await getCollection('blog', (p) => !p.data.draft)).length > 0;
-const nav = NAV.filter((item) => item.href !== '/blog' || hasPosts);
+
+interface Props { lang: Lang; alternate?: string }
+const { lang, alternate } = Astro.props;
+const t = text[lang];
+const to = routes[lang];
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+// El blog solo existe en español, y solo sale en el menú cuando hay algún post publicado
+const showBlog = lang === 'es' && (await getCollection('blog', (p) => !p.data.draft)).length > 0;
+const nav = [
+  { href: `${to.home}#${t.anchors.about}`, label: t.nav.about },
+  { href: to.projects, label: t.nav.projects },
+  ...(showBlog ? [{ href: '/blog', label: t.nav.blog }] : []),
+  { href: `${to.home}#${t.anchors.contact}`, label: t.nav.contact },
+];
 const path = Astro.url.pathname;
 const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
+// Arriba, solo el CV en el idioma de la página; en contacto están los dos
+const cv = cvLinks.find((c) => c.lang === lang) ?? cvLinks[0];
 ---
 <header class="header">
   <div class="container header__inner">
-    <a href="/" class="brand" aria-label={`${SITE.name}, inicio`}>
+    <a href={to.home} class="brand" aria-label={`${SITE.name}, ${t.nav.home}`}>
       <span class="brand__mark">{SITE.initials}</span>
-      <span class="brand__name">{SITE.shortName}</span>
+      <span class="brand__name">{SITE.name}</span>
     </a>
-    <nav aria-label="Principal">
+    <nav aria-label={t.nav.label}>
       <ul>
         {nav.map((item) => (
           <li>
@@ -24,15 +38,16 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
         ))}
       </ul>
     </nav>
-    {cvLinks.length > 0 && (
-      <div class="header__cv">
-        {cvLinks.map((c) => (
-          <a href={c.href} class="btn btn--sm" download title={c.title} hreflang={c.lang}>
-            <Icon name="download" size={16} />{c.label}
-          </a>
-        ))}
-      </div>
-    )}
+    <div class="header__actions">
+      {cv && (
+        <a href={cv.href} class="btn btn--sm" download title={cv.title} hreflang={cv.lang}>
+          <Icon name="download" size={16} />CV
+        </a>
+      )}
+      <a href={alternate ?? routes[otherLang].home} class="btn btn--sm" lang={otherLang} hreflang={otherLang} aria-label={`${t.switchTo.label}: ${t.switchTo.title}`} title={t.switchTo.title}>
+        <Icon name="globe" size={16} />{t.switchTo.label}
+      </a>
+    </div>
   </div>
 </header>
 
@@ -59,11 +74,11 @@ const isActive = (href: string) => !href.includes('#') && path.startsWith(href);
   }
   nav a:hover { border-bottom-color: var(--ink); }
   nav a[aria-current='page'] { border-bottom-color: var(--ink); }
-  .header__cv { display: flex; gap: 8px; }
+  .header__actions { display: flex; gap: 8px; }
 
   @media (max-width: 860px) {
     .header__inner { flex-wrap: wrap; padding-block: 12px 0; }
-    .header__cv { order: 2; }
+    .header__actions { order: 2; }
     nav { order: 3; width: 100%; overflow-x: auto; border-top: 1px solid var(--label-strong); }
     nav ul { flex-wrap: nowrap; gap: 20px; }
     nav a { padding: 10px 0; white-space: nowrap; }

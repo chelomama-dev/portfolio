@@ -1,12 +1,13 @@
 ---
 import type { Repo } from '../lib/github';
+import { text, type Lang } from '../i18n';
 import Icon from './Icon.astro';
-interface Props { repo: Repo }
-const { repo } = Astro.props;
+interface Props { repo: Repo; lang: Lang }
+const { repo, lang } = Astro.props;
 ---
 <a href={repo.url} class="repo" target="_blank" rel="noopener">
   <span class="repo__name"><Icon name="github" size={16} />{repo.name}{repo.fork && <span class="tag">fork</span>}</span>
-  <p>{repo.description ?? 'Sin descripción.'}</p>
+  <p>{text[lang].repos[repo.name] ?? repo.description}</p>
   <span class="repo__meta">
     {repo.language && <span>{repo.language}</span>}
     {repo.stars > 0 && <span><Icon name="star" size={14} />{repo.stars}</span>}

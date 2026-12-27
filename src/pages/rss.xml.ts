@@ -2,6 +2,7 @@ import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../config';
+import { text } from '../i18n';
 
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blog', (p) => !p.data.draft)).sort(
@@ -9,7 +10,7 @@ export async function GET(context: APIContext) {
   );
   return rss({
     title: `Blog de ${SITE.name}`,
-    description: SITE.description,
+    description: text.es.description,
     site: context.site!,
     items: posts.map((p) => ({
       title: p.data.title,

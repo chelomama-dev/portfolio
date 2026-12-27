@@ -34,4 +34,16 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+// Traducciones: solo textos. El resto sale del .md en español con el mismo nombre (src/lib/projects.ts)
+const projectsEn = defineCollection({
+  loader: glob({ base: './src/content/projects-en', pattern: '**/*.{md,mdx}' }),
+  schema: z.strictObject({
+    summary: z.string(),
+    highlights: z.array(z.string()).default([]),
+    // `href` solo si el enlace tiene versión propia en inglés
+    links: z.array(z.strictObject({ label: z.string(), href: z.url().optional() })).default([]),
+    shots: z.array(z.strictObject({ alt: z.string(), caption: z.string() })).default([]),
+  }),
+});
+
+export const collections = { blog, projects, projectsEn };
